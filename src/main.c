@@ -3,6 +3,7 @@
 #include <string.h>
 #include "graph.h"
 #include "dijkstra.h"
+#include <sort.h>
 
 /* Affichage du menu principal */
 static void afficher_menu(void) {
@@ -10,6 +11,7 @@ static void afficher_menu(void) {
     printf("1 - Afficher les informations d'une station\n");
     printf("2 - Lister les voisins d'une station\n");
     printf("3 - Calculer un chemin minimal\n");
+    printf("4 - Tri des stations par degré\n");
     printf("0 - Quitter\n");
     printf("Votre choix : ");
 }
@@ -77,6 +79,21 @@ int main(int argc, char* argv[]) {
                 }
                 break;
             }
+            case 4: {
+                long comparisons, swaps;
+
+                StationDegree* arr = compute_station_degrees(g);
+                selection_sort(arr, g->nb_stations, &comparisons, &swaps);
+                print_sorted_stations(g, arr, g->nb_stations);
+
+                printf("\nStatistiques du tri :\n");
+                printf("Comparaisons : %ld\n", comparisons);
+                printf("Permutations : %ld\n", swaps);
+
+                free(arr);
+                break;
+            }
+
 
             case 0:
                 printf("Fin du programme.\n");
