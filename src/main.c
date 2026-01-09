@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <locale.h>
 #include "graph.h"
 #include "dijkstra.h"
 #include "sort.h"
@@ -31,6 +32,7 @@ static void lire_chaine(char* buffer, int size) {
 }
 
 int main(int argc, char* argv[]) {
+    setlocale(LC_ALL, "");
     if (argc != 2) {
         fprintf(stderr, "Usage : %s metro.txt\n", argv[0]);
         return EXIT_FAILURE;

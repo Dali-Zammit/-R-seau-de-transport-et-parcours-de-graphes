@@ -1,6 +1,6 @@
 # Compilateur et options
 CC = gcc
-CFLAGS = -std=c99 -Wall -Wextra -Iinclude
+CFLAGS = -std=c99 -Wall -Wextra -Iinclude -finput-charset=UTF-8 -fexec-charset=UTF-8lea
 
 # Nom de l'exécutable
 TARGET = metro
