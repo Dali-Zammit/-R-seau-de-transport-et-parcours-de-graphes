@@ -3,7 +3,10 @@
 #include <string.h>
 #include "hash.h"
 
-/* Fonction de hachage djb2 */
+/*
+ - Table de hachage simple avec chaînage pour permettre
+ - une recherche efficace des stations par nom.
+ */
 static unsigned long hash_function(const char* str) {
     unsigned long hash = 5381;
     int c;

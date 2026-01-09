@@ -2,6 +2,9 @@
 #include <stdlib.h>
 #include "sort.h"
 
+/* Construit un tableau (id_station, degré) où le degré correspond
+ * ici au nombre d'arcs sortants (degré sortant).
+ */
 StationDegree* compute_station_degrees(Graph* g) {
     StationDegree* arr = malloc(g->nb_stations * sizeof(StationDegree));
     if (!arr) return NULL;
@@ -18,7 +21,10 @@ StationDegree* compute_station_degrees(Graph* g) {
     }
     return arr;
 }
-
+/* Tri par sélection décroissant sur le champ degree.
+ * comparisons compte les comparaisons entre degrés,
+ * swaps compte les échanges effectués.
+ */
 void selection_sort(StationDegree* arr, int n,
                     long* comparisons, long* swaps) {
 

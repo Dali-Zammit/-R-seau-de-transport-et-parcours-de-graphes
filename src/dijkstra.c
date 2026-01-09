@@ -5,7 +5,8 @@
 
 #define INF INT_MAX
 
-/* Trouve le sommet non visité avec la plus petite distance */
+/* - Trouve le sommet non visité avec la plus petite distance
+   - Retourne -1 s'il n'existe plus de sommet atteignable. */
 static int min_distance(int* dist, int* visited, int n) {
     int min = INF;
     int index = -1;
@@ -19,7 +20,11 @@ static int min_distance(int* dist, int* visited, int n) {
     return index;
 }
 
-/* Algorithme de Dijkstra */
+/* Algorithme de Dijkstra :
+ * Calcule les plus courts chemins depuis "source" vers toutes les stations.
+ * dist[v] = distance minimale en minutes
+ * pred[v] = prédécesseur de v dans le chemin minimal (-1 si aucun)
+ */
 void dijkstra(Graph* g, int source, int* dist, int* pred) {
     int n = g->nb_stations;
     int visited[n];

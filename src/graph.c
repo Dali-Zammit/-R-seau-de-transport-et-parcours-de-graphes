@@ -4,7 +4,14 @@
 #include <ctype.h>
 #include "graph.h"
 
-#define MAX_LINE 256
+#define MAX_LINE 256 /* taille max d'une ligne du fichier d'entrée */
+
+/*
+ * Module de gestion du graphe :
+ * - chargement depuis un fichier texte
+ * - stockage sous forme de listes d'adjacence
+ * - accès aux stations par identifiant ou par nom
+ */
 
 static char* strdup_safe(const char* s) {
     char* p = malloc(strlen(s) + 1);
@@ -38,6 +45,12 @@ static int count_stations(FILE* f) {
     rewind(f);
     return max_id + 1;
 }
+/*
+ * Charge un graphe depuis un fichier texte.
+ * Le fichier est parcouru une première fois pour déterminer
+ * le nombre de stations, puis une seconde fois pour remplir
+ * les structures.
+ */
 
 Graph* graph_load(const char* filename) {
     FILE* f = fopen(filename, "r");
@@ -113,6 +126,9 @@ Graph* graph_load(const char* filename) {
     return g;
 }
 
+/* Retourne 1 si un arc src -> dest existe déjà (évite les doublons),
+ * 0 sinon. Recherche linéaire dans la liste d'adjacence. 
+ */
 int graph_edge_exists(Station* s, int dest) {
     Arc* a = s->adj;
     while (a) {
@@ -122,7 +138,9 @@ int graph_edge_exists(Station* s, int dest) {
     }
     return 0;
 }
-
+/* Ajoute un arc sortant src -> dest avec un poids "temps".
+ * Insertion en tête de liste (O(1)). 
+ */
 void graph_add_edge(Graph* g, int src, int dest, int temps) {
     Arc* a = malloc(sizeof(Arc));
     a->dest = dest;
@@ -167,6 +185,11 @@ void graph_print_neighbors(Graph* g, int id) {
     }
 }
 
+/* Convertit une entrée utilisateur en identifiant de station.
+ * - si l'entrée commence par un chiffre : interprétée comme id
+ *  - sinon : recherche dans la table de hachage par nom
+ *  Retourne -1 si inconnu. 
+ */
 int graph_get_id(Graph* g, const char* input) {
     if (!g || !input)
         return -1;

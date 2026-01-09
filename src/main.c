@@ -3,7 +3,14 @@
 #include <string.h>
 #include "graph.h"
 #include "dijkstra.h"
-#include <sort.h>
+#include "sort.h"
+
+/*
+ Programme principal :
+ - chargement du réseau
+ - menu interactif
+ - appels aux différentes fonctionnalités
+ */
 
 /* Affichage du menu principal */
 static void afficher_menu(void) {
