@@ -17,7 +17,6 @@ static unsigned long hash_function(const char* str) {
     return hash;
 }
 
-/* strdup conforme au C standard */
 static char* strdup_safe(const char* s) {
     char* p = malloc(strlen(s) + 1);
     if (!p) {
@@ -53,7 +52,7 @@ void hash_insert(HashTable* ht, const char* key, int value) {
     if (!node)
         return;
 
-    node->key = strdup_safe(key);   /* 🔴 FIX CRITIQUE */
+    node->key = strdup_safe(key);   
     node->value = value;
     node->next = ht->buckets[index];
 
